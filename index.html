@@ -102,6 +102,8 @@
         #bg:not([class]) ~ #main-container .mean { flex:none; width:min(220px,70%); }
     }
     @media (orientation:portrait) { #bg:not([class]) .bg-naga { background-position:68% top; } }
+    #bg[class] ~ #main-container .mean { display:none; }
+    #bg[class] ~ #main-container h1 { display:none; }
 </style>
 </head>
 <body>
