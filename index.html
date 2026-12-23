@@ -146,6 +146,7 @@
     }
 
     function showIncense(name, katha, colorClass, url) {
+        track('select_deity', { deity: name });
         $('display-area').style.display = 'block';
         $('burn-btn').disabled = false;
         $('katha-title').innerText = 'คาถาบูชา ' + name;
@@ -169,6 +170,7 @@
     }
 
     function startBurnAnimation() {
+        track('burn_incense', { deity: $('katha-title').innerText.replace('คาถาบูชา ', '') });
         $('burn-btn').disabled = true;
         lock(true);
         $('ember').style.display = 'block';
@@ -190,6 +192,36 @@
         }
         requestAnimationFrame(frame);
     }
+</script>
+<div id="consent" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:10;max-width:480px;margin:auto;padding:12px;border-radius:12px;background:#1e0505;border:1px solid #ffd54f;text-align:center;font-size:.9rem;">
+    เว็บนี้ใช้คุกกี้เพื่อเก็บสถิติการเข้าชม
+    <div style="display:flex;gap:8px;margin-top:8px;">
+        <button style="background:#555;padding:8px;" onclick="setConsent('no')">ไม่ยอมรับ</button>
+        <button style="background:#1b5e20;padding:8px;" onclick="setConsent('yes')">ยอมรับ</button>
+    </div>
+</div>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    let allowed = false;
+    function loadGTM() {
+        if (allowed) return;
+        allowed = true;
+        dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const t = document.createElement('script');
+        t.async = true;
+        t.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N2L8BZQ3';
+        document.head.appendChild(t);
+    }
+    function track(event, data) { if (allowed) dataLayer.push({ event, ...data }); }
+    function setConsent(v) {
+        try { localStorage.setItem('consent', v); } catch (e) {}
+        document.getElementById('consent').style.display = 'none';
+        if (v === 'yes') loadGTM();
+    }
+    let saved = null;
+    try { saved = localStorage.getItem('consent'); } catch (e) {}
+    if (saved === 'yes') loadGTM();
+    else if (saved !== 'no') document.getElementById('consent').style.display = 'block';
 </script>
 </body>
 </html>
