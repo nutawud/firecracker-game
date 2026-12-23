@@ -87,13 +87,21 @@
     #bg.pick-naga div:not(.bg-naga), #bg.pick-wes div:not(.bg-wes), #bg.pick-khai div:not(.bg-khai) { display:none; }
     @media (orientation:landscape) { #bg[class] div { background-size:contain; } }
     .katha-box { background:rgba(20,5,4,.65); }
-    @media (orientation:portrait) { #bg:not([class]) .bg-naga { background-position:68% top; } }
     #main-container h1 { font-size:clamp(2.2rem, 10vw, 3.2rem); line-height:1.5; padding:4px 22px; text-align:center; background-image:linear-gradient(#fffbe0, #ffd54f 45%, #c98a00), linear-gradient(rgba(70,5,5,.9), rgba(30,0,0,.9)); -webkit-background-clip:text, padding-box; background-clip:text, padding-box; border:3px solid #ffd54f; border-radius:18px; filter:drop-shadow(0 4px 6px #000); animation:shine 1.8s ease-in-out infinite alternate; }
     #main-container h1 { align-self:stretch; border:0; border-radius:0; border-top:4px double #ffd54f; border-bottom:4px double #ffd54f; animation:none; filter:drop-shadow(0 3px 4px #000); background-image:linear-gradient(#fffbe0, #ffd54f 45%, #c98a00), linear-gradient(90deg, transparent, rgba(60,0,0,.92) 18%, rgba(60,0,0,.92) 82%, transparent); }
     @media (orientation:landscape) and (min-width:800px) {
-        #bg:not([class]) ~ #main-container .controls { position:fixed; left:0; right:0; top:60%; gap:0; justify-items:center; }
+        #bg:not([class]) ~ #main-container .controls { position:fixed; left:0; right:0; top:60%; gap:0; }
         #bg:not([class]) ~ #main-container .pick { width:min(220px,70%); }
     }
+
+    /* กรอบความหมาย */
+    .col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px; min-width:0; }
+    .mean { flex:1; width:100%; box-sizing:border-box; padding:8px 4px; text-align:center; font-size:clamp(.75rem,3.2vw,1rem); line-height:1.7; color:#ffe9a8; background:rgba(30,3,3,.8); border:1px solid #ffd54f; border-radius:8px; }
+    @media (orientation:landscape) and (min-width:800px) {
+        #bg:not([class]) ~ #main-container .controls { top:calc(50% + 65px); }
+        #bg:not([class]) ~ #main-container .mean { flex:none; width:min(220px,70%); }
+    }
+    @media (orientation:portrait) { #bg:not([class]) .bg-naga { background-position:68% top; } }
 </style>
 </head>
 <body>
@@ -121,9 +129,9 @@
     </div>
 
     <div class="controls">
-        <button class="pick" style="background:#1b5e20" onclick="showIncense('พญานาค', 'ตั้งนะโม ๓ จบ<br>กายะวาจาจิตตัง อะหังวันทานาคาธิบดี<br>ศรีสุทโธวิสุทธิเทวา ปูเชมิ', 'naga-green black-img', 'https://img1.pic.in.th/images/3-removebg-preview5f345eb0b71b0e7b.png')">พญานาค</button>
-        <button class="pick" style="background:#b71c1c" onclick="showIncense('ท้าวเวสสุวรรณ', 'ตั้งนะโม ๓ จบ<br>อิติปิ โส ภะคะวา ยมมะราชาโน ท้าวเวสสุวรรณโณ มะระณัง สุขัง อะหัง สุคะโต นะโม พุทธายะ', 'taowess-red black-img', 'https://img2.pic.in.th/1-removebg-preview9fcb6520cff36808.png')">ท้าวเวส</button>
-        <button class="pick" style="background:#D2B48C; color:#333;" onclick="showIncense('ไอ้ไข่', 'ตั้งนะโม ๓ จบ<br>อิติ อิติ กุมารไข่เจดีย์ จะ มหาเถโร ลาภะ ลาภา<br>ภะวันตุเม', 'ai-khai-clay', 'https://img1.pic.in.th/images/2-removebg-preview1b0cd06ab13c25b7.png')">ไอ้ไข่</button>
+        <div class="col"><div class="mean">ขอโชคลาภ<br>ค้าขายรุ่งเรือง<br>ความอุดมสมบูรณ์</div><button class="pick" style="background:#1b5e20" onclick="showIncense('พญานาค', 'ตั้งนะโม ๓ จบ<br>กายะวาจาจิตตัง อะหังวันทานาคาธิบดี<br>ศรีสุทโธวิสุทธิเทวา ปูเชมิ', 'naga-green black-img', 'https://img1.pic.in.th/images/3-removebg-preview5f345eb0b71b0e7b.png')">พญานาค</button></div>
+        <div class="col"><div class="mean">คุ้มครองป้องภัย<br>ปัดเป่าสิ่งไม่ดี<br>เสริมทรัพย์สิน</div><button class="pick" style="background:#b71c1c" onclick="showIncense('ท้าวเวสสุวรรณ', 'ตั้งนะโม ๓ จบ<br>อิติปิ โส ภะคะวา ยมมะราชาโน ท้าวเวสสุวรรณโณ มะระณัง สุขัง อะหัง สุคะโต นะโม พุทธายะ', 'taowess-red black-img', 'https://img2.pic.in.th/1-removebg-preview9fcb6520cff36808.png')">ท้าวเวส</button></div>
+        <div class="col"><div class="mean">ขอโชคลาภ<br>ค้าขายดี<br>ขอของหายได้คืน</div><button class="pick" style="background:#D2B48C; color:#333;" onclick="showIncense('ไอ้ไข่', 'ตั้งนะโม ๓ จบ<br>อิติ อิติ กุมารไข่เจดีย์ จะ มหาเถโร ลาภะ ลาภา<br>ภะวันตุเม', 'ai-khai-clay', 'https://img1.pic.in.th/images/2-removebg-preview1b0cd06ab13c25b7.png')">ไอ้ไข่</button></div>
     </div>
 </div>
 
